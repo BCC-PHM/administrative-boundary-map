@@ -1409,7 +1409,7 @@ leaflet(width = "100%", height = "650px") |>
               color = "lightgrey",
               weight = 1,
               opacity = 1,
-              fillOpacity = 1,
+              fillOpacity = 0.7,
               fillColor = "white") |>
   # text only
   addPolygons(data = proposed_bham_districts_text,
@@ -1605,7 +1605,7 @@ leaflet(width = "100%", height = "650px") |>
               color = "lightgrey",
               weight = 1,
               opacity = 1,
-              fillOpacity = 1,
+              fillOpacity = 0.7,
               fillColor = "white") |>
   # text only
   addPolygons(data = proposed_bham_localities,
