@@ -25,9 +25,9 @@ The maps help visualise where these overlaps occur. Understanding these overlaps
 
 All maps on this page are interactive. You can:
 
--   zoom in and out using the controls in the top left (or use the scroll wheel on your mouse)
--   hover over the map to see more information
--   use the menu in the top right to move between layers, or turn elements on and off
+- zoom in and out using the controls in the top left (or use the scroll wheel on your mouse)
+- hover over the map to see more information
+- use the menu in the top right to move between layers, or turn elements on and off
 :::
 
 # Birmingham Map
@@ -44,7 +44,7 @@ library(DT)
 library(readxl)
 
 # set tile opacity as variable
-tile_opacity <- 0
+tile_opacity <- 1
 
 # set file paths from .Renviron file
 shape_file_path <- Sys.getenv("shape_file_path")
@@ -1326,7 +1326,6 @@ This section demonstrates the potential ways a district/locality model could be 
 - **Model C:** a ward-up model using the Health and Wellbeing Board proposal (29/1/26). Wards and districts are always coterminous but Selly Oak is not contiguous.
 - **Model D:** a ward-up model using best fit alignment with existing district boundaries (pre-2024 constituencies). Wards are assigned to the district they share the largest footprint with. Wards and districts are always coterminous.
 
-
 ```{r ward_up_models}
 
 # Build new districts ward-up using HWB ward assignments
@@ -1402,6 +1401,7 @@ The other tabs provide a lookup between wards and districts for each model.
 
 ::: panel-tabset
 ## Map
+
 ```{r ward_up_models_district_map}
 leaflet(width = "100%", height = "650px") |> 
   addTiles(options = tileOptions(opacity = tile_opacity)) |> 
@@ -1521,6 +1521,7 @@ leaflet(width = "100%", height = "650px") |>
 ```
 
 ## Model A
+
 ```{r district-model-a-table}
 district_wards |> 
   as_tibble() |> 
@@ -1538,6 +1539,7 @@ district_wards |>
 ```
 
 ## Model B
+
 ```{r district-model-b-table}
 pcon_wards |> 
   as_tibble() |> 
@@ -1555,6 +1557,7 @@ pcon_wards |>
 ```
 
 ## Model C
+
 ```{r district-model-c-table}
 ward_district_locality_lookup |> 
   select(ward, district) |> 
@@ -1570,6 +1573,7 @@ ward_district_locality_lookup |>
 ```
 
 ## Model D
+
 ```{r district-model-d-table}
 district_wards_best_fit |> 
   select(wd25nm, district_name) |> 
@@ -1592,8 +1596,8 @@ The map tab shows the four potential locality models, based on the district mode
 The other tabs provide a lookup between wards and localities for each model.
 
 ::: panel-tabset
-
 ## Map
+
 ```{r ward_up_models_locality_map}
 leaflet(width = "100%", height = "650px") |> 
   addTiles(options = tileOptions(opacity = tile_opacity)) |> 
@@ -1712,6 +1716,7 @@ leaflet(width = "100%", height = "650px") |>
 ```
 
 ## Model A
+
 ```{r locality-model-a-table}
 locality_wards |> 
   as_tibble() |> 
@@ -1729,6 +1734,7 @@ locality_wards |>
 ```
 
 ## Model B
+
 ```{r locality-model-b-table}
 
 # calculate % of wards in each proposed locality
@@ -1792,6 +1798,7 @@ locality_pcon24_wards |>
 ```
 
 ## Model C
+
 ```{r locality-model-c-table}
 ward_district_locality_lookup |> 
   select(ward, locality) |> 
@@ -1807,6 +1814,7 @@ ward_district_locality_lookup |>
 ```
 
 ## Model D
+
 ```{r locality-model-d-table}
 district_wards_best_fit |> 
   left_join(ward_district_locality_lookup |> select(district, locality) |> distinct(district, .keep_all = T),
