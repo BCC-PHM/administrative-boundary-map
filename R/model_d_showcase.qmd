@@ -242,7 +242,7 @@ for (district in districts) {
 # function to create district map
 make_district_ward_map <- function(district) {
   # wrapped ward names for district map
-  label_wards25_wrap_district <- district_wards_best_fit |> 
+  label_wards25_wrap_district <- district_wards_best_fit_sf |> 
     filter(district_name == district) |> 
     pull(wd25nm) |> 
     str_wrap(15)
@@ -325,7 +325,7 @@ make_district_ward_map <- function(district) {
                   color = highlight_colour,
                   bringToFront = TRUE,
                   sendToBack = F),
-                label = label_wards25_district,
+                label = ~wd25nm,
                 options = pathOptions(pane = "wardsPane"),
                 group = "Full Wards") |>
     addMarkers(data = district_hubs,
@@ -385,7 +385,7 @@ for (loc in localities) {
 # function to create locality-ward map
 make_locality_ward_map <- function(loc) {
   # wrapped ward names for district map
-  label_wards25_wrap_locality <- locality_wards_best_fit |> 
+  label_wards25_wrap_locality <- locality_wards_best_fit_sf |> 
     filter(locality == loc) |> 
     pull(wd25nm) |> 
     str_wrap(15)
@@ -470,13 +470,13 @@ make_locality_ward_map <- function(loc) {
                 opacity = 1,
                 fillOpacity = 0,
                 fillColor = "white",
-                #label = ~wd25nm,
+                label = ~wd25nm,
                 highlightOptions = highlightOptions(
                   weight = 3,
                   color = highlight_colour,
                   bringToFront = TRUE,
                   sendToBack = F),
-                label = label_wards25_locality,
+                #label = label_wards25_locality,
                 options = pathOptions(pane = "wardsPane"),
                 group = "Full Wards") |>
     addMarkers(data = locality_hubs,
